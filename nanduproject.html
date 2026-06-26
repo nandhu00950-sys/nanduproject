@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.form-section,
+.resume-section{
+    flex:1;
+    min-width:350px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.resume{
+    border:2px solid #333;
+    padding:20px;
+}
+
+.resume h1{
+    color:#2c3e50;
+}
+
+.section-title{
+    margin-top:15px;
+    border-bottom:1px solid #ccc;
+    padding-bottom:5px;
+    color:#34495e;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="form-section">
+        <h2>Resume Builder</h2>
+
+        <input type="text" id="name" placeholder="Full Name">
+
+        <input type="email" id="email" placeholder="Email">
+
+        <input type="text" id="phone" placeholder="Phone Number">
+
+        <textarea id="about" rows="4"
+        placeholder="About Yourself"></textarea>
+
+        <textarea id="education" rows="4"
+        placeholder="Education"></textarea>
+
+        <textarea id="skills" rows="4"
+        placeholder="Skills"></textarea>
+
+        <textarea id="projects" rows="4"
+        placeholder="Projects"></textarea>
+
+        <button onclick="generateResume()">
+            Generate Resume
+        </button>
+    </div>
+
+    <div class="resume-section">
+
+        <div class="resume">
+
+            <h1 id="rName">Your Name</h1>
+
+            <p id="rEmail">Email</p>
+
+            <p id="rPhone">Phone</p>
+
+            <div>
+                <h3 class="section-title">About</h3>
+                <p id="rAbout"></p>
+            </div>
+
+            <div>
+                <h3 class="section-title">Education</h3>
+                <p id="rEducation"></p>
+            </div>
+
+            <div>
+                <h3 class="section-title">Skills</h3>
+                <p id="rSkills"></p>
+            </div>
+
+            <div>
+                <h3 class="section-title">Projects</h3>
+                <p id="rProjects"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function generateResume(){
+
+    document.getElementById("rName").innerText =
+    document.getElementById("name").value;
+
+    document.getElementById("rEmail").innerText =
+    document.getElementById("email").value;
+
+    document.getElementById("rPhone").innerText =
+    document.getElementById("phone").value;
+
+    document.getElementById("rAbout").innerText =
+    document.getElementById("about").value;
+
+    document.getElementById("rEducation").innerText =
+    document.getElementById("education").value;
+
+    document.getElementById("rSkills").innerText =
+    document.getElementById("skills").value;
+
+    document.getElementById("rProjects").innerText =
+    document.getElementById("projects").value;
+}
+
+</script>
+
+</body>
+</html>
